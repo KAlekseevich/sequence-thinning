@@ -63,7 +63,8 @@ void printSequence(const vector<pair<int, int>>& inputSequence)
     cout << endl;
 }
 
-int main() {
+int main() 
+{
 
     vector<pair<int, int>> inputSequence = {
         {1, 10}, {2, 11}, {3, 11}, {4, 11}, {5, 11},
@@ -73,15 +74,46 @@ int main() {
     cout << "Input Sequence:" << endl;
     printSequence(inputSequence);
 
-    // n = 3
-    vector<pair<int, int>> result3 = sequenceThinning(inputSequence, 3);
-    cout << "\nThe result for n = 3:" << endl;
-    printSequence(result3);
+    try 
+    {
+        vector<pair<int, int>> result3 = sequenceThinning(inputSequence, 3);
+        cout << "\nThe result for n = 3:" << endl;
+        printSequence(result3);
+    }
+    catch (const invalid_argument& e) 
+    {
+        cerr << "Error for n=3: " << e.what() << endl;
+    }
 
-    // n = 4
-    vector<pair<int, int>> result4 = sequenceThinning(inputSequence, 4);
-    cout << "\nThe result for n = 4:" << endl;
-    printSequence(result4);
+    try 
+    {
+        vector<pair<int, int>> result4 = sequenceThinning(inputSequence, 4);
+        cout << "\nThe result for n = 4:" << endl;
+        printSequence(result4);
+    }
+    catch (const invalid_argument& e) 
+    {
+        cerr << "Error for n=4: " << e.what() << endl;
+    }
+
+    // handling erroneous scenarios
+    try 
+    {
+        auto emptyResult = sequenceThinning({}, 3); // empty sequence
+    }
+    catch (const invalid_argument& e) 
+    {
+        cerr << "\nError with empty sequence: " << e.what() << endl;
+    }
+
+    try 
+    {
+        auto invalidN = sequenceThinning(inputSequence, 1); // n <= 2
+    }
+    catch (const invalid_argument& e) 
+    {
+        cerr << "Error with invalid n: " << e.what() << endl;
+    }
 
     return 0;
 }
